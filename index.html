@@ -1070,22 +1070,6 @@
         img.src = `./${encodeURIComponent(fileName)}`;
     }
 
-    async function switchProject(projectIndex) {
-        currentProjectIndex = projectIndex;
-        currentProject = DANH_SACH_DU_AN[projectIndex] || DANH_SACH_DU_AN[0];
-        renderProjectDropdown();
-        updateHeaderLogo();
-
-        isImageLoaded = false;
-        canvasContainer.style.display = 'none';
-        statusMsg.style.display = 'block';
-        statusMsg.textContent = `Đang tải thư mời ${currentProject.tenDuAn}...`;
-
-        await loadProjectFont(currentProject);
-        await document.fonts.ready;
-        loadProjectTemplate(currentProject, 0);
-    }
-
     function formatGuestName(rawName) {
         let name = rawName.trim();
         if (!name) return '';
@@ -1209,9 +1193,71 @@
         applyDynamicThemeColors(currentPalette);
     });
 
+    // Tạo mã slug chuẩn cho URL (VD: "Radisson Collection" -> "Radisson-Collection")
+    function toProjectSlug(name) {
+        return name
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+            .trim()
+            .replace(/[^a-zA-Z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+    }
+
+    // Đọc tên dự án từ link truy cập (hỗ trợ cả #Radisson-Collection lẫn ?duan=Radisson-Collection)
+    function getProjectIndexFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const queryVal = params.get('duan') || params.get('project');
+        const hashVal = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+        const target = (queryVal || hashVal).trim();
+
+        if (!target) return 0;
+
+        const targetSlug = toProjectSlug(target).toLowerCase();
+        const foundIndex = DANH_SACH_DU_AN.findIndex(p =>
+            toProjectSlug(p.tenDuAn).toLowerCase() === targetSlug ||
+            p.tenDuAn.toLowerCase() === target.toLowerCase()
+        );
+
+        return foundIndex >= 0 ? foundIndex : 0;
+    }
+
+    // Chuyển đổi dự án & tự động đồng bộ đường link trên thanh địa chỉ
+    async function switchProject(projectIndex, syncUrl = true) {
+        currentProjectIndex = projectIndex;
+        currentProject = DANH_SACH_DU_AN[projectIndex] || DANH_SACH_DU_AN[0];
+
+        if (syncUrl) {
+            const slug = toProjectSlug(currentProject.tenDuAn);
+            history.replaceState(null, '', `#${slug}`);
+        }
+
+        document.title = `THƯ MỜI SỰ KIỆN — ${currentProject.tenDuAn}`;
+        renderProjectDropdown();
+        updateHeaderLogo();
+
+        isImageLoaded = false;
+        canvasContainer.style.display = 'none';
+        statusMsg.style.display = 'block';
+        statusMsg.textContent = `Đang tải thư mời ${currentProject.tenDuAn}...`;
+
+        await loadProjectFont(currentProject);
+        await document.fonts.ready;
+        loadProjectTemplate(currentProject, 0);
+    }
+
+    // Lắng nghe nếu người dùng sửa trực tiếp # trên thanh địa chỉ
+    window.addEventListener('hashchange', () => {
+        const idx = getProjectIndexFromUrl();
+        if (idx !== currentProjectIndex) {
+            switchProject(idx, false);
+        }
+    });
+
     (async function boot() {
         renderProjectDropdown();
-        await switchProject(0);
+        const initialIndex = getProjectIndexFromUrl();
+        await switchProject(initialIndex, true);
         setTimeout(() => guestNameInput.focus(), 150);
     })();
 </script>
