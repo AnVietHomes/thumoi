@@ -32,24 +32,49 @@
     <style>
         :root {
             --bg-base: #090f1e;
-            --orb-1: rgba(37, 99, 235, 0.45);
-            --orb-2: rgba(212, 175, 55, 0.34);
-            --orb-3: rgba(14, 165, 233, 0.38);
-            --orb-4: rgba(99, 102, 241, 0.30);
+            --orb-1: rgba(37, 99, 235, 0.48);
+            --orb-2: rgba(212, 175, 55, 0.38);
+            --orb-3: rgba(14, 165, 233, 0.42);
+            --orb-4: rgba(99, 102, 241, 0.34);
 
             --grid-dot: rgba(255, 255, 255, 0.045);
-            --glass-bg: rgba(18, 26, 44, 0.56);
-            --glass-menu-bg: rgba(14, 21, 38, 0.86);
-            --glass-dock-bg: rgba(15, 23, 40, 0.74);
-            --glass-border: rgba(255, 255, 255, 0.16);
-            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-            --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+
+            /* Apple Liquid Glass - Dark Mode Tokens */
+            --lg-surface: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.04) 48%,
+                rgba(255, 255, 255, 0.09) 100%
+            );
+            --lg-surface-dense: linear-gradient(
+                145deg,
+                rgba(22, 32, 54, 0.72) 0%,
+                rgba(14, 21, 38, 0.62) 50%,
+                rgba(24, 35, 58, 0.70) 100%
+            );
+            --lg-rim-gradient: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.62) 0%,
+                rgba(255, 255, 255, 0.14) 30%,
+                rgba(255, 255, 255, 0.03) 55%,
+                rgba(180, 225, 255, 0.28) 82%,
+                rgba(255, 255, 255, 0.52) 100%
+            );
+            --lg-inner-refraction:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+                inset 0 -1.5px 2px rgba(0, 0, 0, 0.32),
+                inset 1.5px 0 1.5px rgba(255, 255, 255, 0.18),
+                inset -1.5px 0 1.5px rgba(160, 215, 255, 0.14);
+            --lg-outer-shadow:
+                0 22px 48px -12px rgba(0, 0, 0, 0.52),
+                0 4px 16px -2px rgba(0, 0, 0, 0.28);
+
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --input-bg: rgba(8, 13, 24, 0.54);
+            --input-bg: rgba(8, 13, 24, 0.46);
             --pill-bg: rgba(255, 255, 255, 0.08);
-            --item-hover: rgba(255, 255, 255, 0.1);
-            --item-active: rgba(255, 255, 255, 0.16);
+            --item-hover: rgba(255, 255, 255, 0.12);
+            --item-active: rgba(255, 255, 255, 0.20);
             --btn-primary-bg: #ffffff;
             --btn-primary-text: #090f1e;
             --btn-primary-hover: #e2e8f0;
@@ -60,16 +85,41 @@
         [data-theme="light"] {
             --bg-base: #eef2f6;
             --grid-dot: rgba(15, 23, 42, 0.045);
-            --glass-bg: rgba(255, 255, 255, 0.68);
-            --glass-menu-bg: rgba(255, 255, 255, 0.9);
-            --glass-dock-bg: rgba(255, 255, 255, 0.84);
-            --glass-border: rgba(255, 255, 255, 0.92);
-            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1);
-            --glass-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+
+            /* Apple Liquid Glass - Light Mode Tokens */
+            --lg-surface: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.68) 0%,
+                rgba(255, 255, 255, 0.34) 48%,
+                rgba(255, 255, 255, 0.56) 100%
+            );
+            --lg-surface-dense: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.86) 0%,
+                rgba(248, 250, 252, 0.74) 50%,
+                rgba(255, 255, 255, 0.84) 100%
+            );
+            --lg-rim-gradient: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.98) 0%,
+                rgba(255, 255, 255, 0.42) 30%,
+                rgba(15, 23, 42, 0.05) 55%,
+                rgba(255, 255, 255, 0.65) 82%,
+                rgba(255, 255, 255, 0.96) 100%
+            );
+            --lg-inner-refraction:
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+                inset 0 -1.5px 2px rgba(15, 23, 42, 0.08),
+                inset 1.5px 0 1.5px rgba(255, 255, 255, 0.72),
+                inset -1.5px 0 1.5px rgba(255, 255, 255, 0.55);
+            --lg-outer-shadow:
+                0 20px 44px -12px rgba(15, 23, 42, 0.14),
+                0 4px 14px -2px rgba(15, 23, 42, 0.06);
+
             --text-primary: #0f172a;
             --text-secondary: #475569;
-            --input-bg: rgba(255, 255, 255, 0.88);
-            --pill-bg: rgba(15, 23, 42, 0.06);
+            --input-bg: rgba(255, 255, 255, 0.68);
+            --pill-bg: rgba(15, 23, 42, 0.055);
             --item-hover: rgba(15, 23, 42, 0.06);
             --item-active: rgba(15, 23, 42, 0.11);
             --btn-primary-bg: #0f172a;
@@ -97,6 +147,60 @@
             overflow-x: hidden;
             position: relative;
             transition: background-color 0.9s ease, color 0.35s ease;
+        }
+
+        /* =====================================================================
+           APPLE LIQUID GLASS BASE COMPONENT (KHÚC XẠ VIỀN + SPECULAR RIM)
+           ===================================================================== */
+        .liquid-glass {
+            position: relative;
+            background: var(--lg-surface);
+            backdrop-filter: blur(28px) saturate(195%) contrast(104%);
+            -webkit-backdrop-filter: blur(28px) saturate(195%) contrast(104%);
+            box-shadow: var(--lg-outer-shadow), var(--lg-inner-refraction);
+        }
+
+        .liquid-glass-dense {
+            position: relative;
+            background: var(--lg-surface-dense);
+            backdrop-filter: blur(36px) saturate(210%) contrast(105%);
+            -webkit-backdrop-filter: blur(36px) saturate(210%) contrast(105%);
+            box-shadow: var(--lg-outer-shadow), var(--lg-inner-refraction);
+        }
+
+        /* Lớp viền khúc xạ quang học 1.25px bẻ sáng dọc mép kính */
+        .liquid-glass::before,
+        .liquid-glass-dense::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.25px;
+            background: var(--lg-rim-gradient);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Lớp phản chiếu vòm kính (Top Specular Glint) */
+        .liquid-glass::after {
+            content: "";
+            position: absolute;
+            inset: 1px 12% auto 12%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.75) 50%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.85;
         }
 
         .ambient-canvas {
@@ -185,6 +289,9 @@
             pointer-events: none;
         }
 
+        /* =====================================================================
+           HEADER & HIỆU ỨNG CHUYỂN TIẾP LOGO MƯỢT MÀ
+           ===================================================================== */
         .top-bar {
             position: relative;
             z-index: 30;
@@ -210,12 +317,20 @@
             align-items: center;
             gap: 12px;
             padding: 0 18px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-highlight);
             border-radius: 999px;
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .logo-slot {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            height: 28px;
+            overflow: hidden;
+        }
+
+        .logo-slot.has-logo {
+            display: inline-flex;
         }
 
         .event-logo {
@@ -223,14 +338,40 @@
             width: auto;
             max-width: 150px;
             object-fit: contain;
-            display: none;
+            display: block;
+            transform-origin: center center;
+            will-change: transform, opacity, filter;
+            transition:
+                opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.34s ease;
+        }
+
+        /* Trạng thái trượt thoát và trượt vào của Logo khi đổi dự án / giao diện */
+        .event-logo.logo-exit {
+            opacity: 0;
+            transform: translateY(-9px) scale(0.9);
+            filter: blur(4px);
+        }
+
+        .event-logo.logo-prepare {
+            opacity: 0;
+            transform: translateY(10px) scale(0.92);
+            filter: blur(4px);
+            transition: none !important;
         }
 
         .brand-divider {
             width: 1px;
             height: 18px;
-            background: var(--glass-border);
+            background: currentColor;
+            opacity: 0.18;
             display: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .brand-divider.visible {
+            display: block;
         }
 
         .brand-title {
@@ -252,22 +393,22 @@
             align-items: center;
             gap: 12px;
             padding: 0 18px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-highlight);
+            border: none;
             border-radius: 999px;
             color: var(--text-primary);
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .dropdown-trigger:hover {
-            border-color: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
+        }
+
+        .dropdown-trigger:active {
+            transform: scale(0.97);
         }
 
         .dropdown-arrow {
@@ -291,20 +432,15 @@
             min-width: 240px;
             max-width: 320px;
             padding: 6px;
-            background: var(--glass-menu-bg);
-            backdrop-filter: blur(32px);
-            -webkit-backdrop-filter: blur(32px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-highlight);
-            border-radius: 18px;
+            border-radius: 20px;
             display: flex;
             flex-direction: column;
             gap: 4px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-6px) scale(0.98);
+            transform: translateY(-6px) scale(0.97);
             transform-origin: top left;
-            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+            transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
             z-index: 50;
         }
 
@@ -315,13 +451,15 @@
         }
 
         .dropdown-item {
+            position: relative;
+            z-index: 3;
             width: 100%;
             text-align: left;
             background: transparent;
             border: none;
             color: var(--text-primary);
             padding: 10px 14px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -329,7 +467,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            transition: background-color 0.15s ease;
+            transition: background-color 0.16s ease;
         }
 
         .dropdown-item:hover {
@@ -359,22 +497,22 @@
             display: inline-flex;
             align-items: center;
             padding: 0 18px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-highlight);
+            border: none;
             border-radius: 999px;
             color: var(--text-primary);
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            transition: opacity 0.2s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .theme-btn:hover {
-            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .theme-btn:active {
+            transform: scale(0.97);
         }
 
         /* =====================================================================
@@ -397,19 +535,13 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            border-radius: 18px;
-            padding: 10px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-highlight);
+            border-radius: 22px;
+            padding: 11px;
             transform-style: preserve-3d;
             will-change: transform, opacity;
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
         }
 
-        /* Hiệu ứng lật thẻ 3D khi đổi sang dự án khác */
         .invitation-frame.card-flip-out {
             animation: cardFlipOut 0.36s cubic-bezier(0.4, 0, 0.8, 0.6) forwards;
         }
@@ -442,10 +574,12 @@
 
         .canvas-container {
             position: relative;
+            z-index: 1;
             display: inline-block;
             line-height: 0;
-            border-radius: 10px;
+            border-radius: 13px;
             overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
         }
 
         canvas {
@@ -504,22 +638,10 @@
         }
 
         @keyframes viewfinderLock {
-            0% {
-                opacity: 0;
-                transform: scale(1.06);
-            }
-            20% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            75% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.99);
-            }
+            0%   { opacity: 0; transform: scale(1.06); }
+            20%  { opacity: 1; transform: scale(1); }
+            75%  { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.99); }
         }
 
         @keyframes cameraFlashPop {
@@ -530,7 +652,7 @@
 
         @keyframes frameCapturePulse {
             0%   { transform: scale(1); }
-            24%  { transform: scale(0.972); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 42px rgba(255, 255, 255, 0.45), var(--glass-shadow); }
+            24%  { transform: scale(0.972); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 0 42px rgba(255, 255, 255, 0.45), var(--lg-outer-shadow); }
             100% { transform: scale(1); }
         }
 
@@ -544,6 +666,9 @@
             transition: all 1.05s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        /* =====================================================================
+           FLOATING DOCK (APPLE LIQUID GLASS)
+           ===================================================================== */
         .floating-dock {
             position: fixed;
             bottom: 20px;
@@ -554,27 +679,30 @@
             align-items: center;
             gap: 10px;
             padding: 8px 10px;
-            background: var(--glass-dock-bg);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), var(--glass-highlight);
             border-radius: 999px;
             width: max-content;
             max-width: 95vw;
+        }
+
+        .dock-input,
+        .dock-select,
+        .dock-download-btn {
+            position: relative;
+            z-index: 3;
         }
 
         .dock-input {
             width: 280px;
             padding: 10px 18px;
             background: var(--input-bg);
-            border: 1px solid var(--glass-border);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
             border-radius: 999px;
             color: var(--text-primary);
             font-size: 14px;
             font-weight: 600;
             outline: none;
-            transition: border-color 0.2s ease, width 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
         .dock-input::placeholder {
@@ -588,7 +716,7 @@
 
         .dock-select {
             background: var(--pill-bg);
-            border: 1px solid var(--glass-border);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: var(--text-primary);
             padding: 10px 14px;
             border-radius: 999px;
@@ -613,15 +741,17 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: transform 0.15s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
         }
 
         .dock-download-btn:hover {
             background: var(--btn-primary-hover);
+            transform: translateY(-1px);
         }
 
         .dock-download-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
         }
 
         .status-msg {
@@ -661,7 +791,7 @@
             .floating-dock {
                 flex-wrap: wrap;
                 justify-content: center;
-                border-radius: 24px;
+                border-radius: 26px;
                 padding: 10px;
                 width: 92vw;
                 bottom: 14px;
@@ -674,9 +804,143 @@
                 text-align: center;
             }
         }
+    
+
+        /* =====================================================================
+           LIQUID GLASS 2.0 — optical rim, curved edge & moving specular light
+           Enhancement layer: keeps the existing layout and all invitation logic.
+           ===================================================================== */
+        .liquid-glass,
+        .liquid-glass-dense {
+            isolation: isolate;
+            border: 1px solid rgba(255,255,255,.16);
+            -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.035);
+            backdrop-filter: blur(30px) saturate(185%) brightness(1.035);
+            transform: translateZ(0);
+            --glass-x: 50%;
+            --glass-y: 0%;
+        }
+
+        .liquid-glass {
+            box-shadow:
+                var(--lg-outer-shadow),
+                inset 0 1px 0 rgba(255,255,255,.58),
+                inset 0 -1px 0 rgba(20,30,55,.08),
+                inset 1px 0 0 rgba(255,255,255,.20),
+                inset -1px 0 0 rgba(255,255,255,.13);
+        }
+
+        .liquid-glass-dense {
+            box-shadow:
+                var(--lg-outer-shadow),
+                inset 0 1.2px 0 rgba(255,255,255,.62),
+                inset 0 -1px 0 rgba(15,23,42,.12),
+                inset 1px 0 0 rgba(255,255,255,.22),
+                inset -1px 0 0 rgba(180,215,255,.16);
+        }
+
+        .liquid-glass::before,
+        .liquid-glass-dense::before {
+            padding: 1.35px;
+            background:
+                linear-gradient(132deg,
+                    rgba(255,255,255,.98) 0%,
+                    rgba(255,255,255,.48) 12%,
+                    rgba(255,255,255,.10) 34%,
+                    rgba(160,205,255,.08) 52%,
+                    rgba(255,255,255,.26) 73%,
+                    rgba(255,255,255,.88) 100%);
+            opacity: .92;
+            transition: opacity .35s ease, filter .35s ease;
+        }
+
+        .liquid-glass::after {
+            inset: 0;
+            height: auto;
+            border-radius: inherit;
+            background:
+                radial-gradient(260px circle at var(--glass-x) var(--glass-y),
+                    rgba(255,255,255,.24), rgba(255,255,255,.075) 28%, transparent 68%),
+                linear-gradient(180deg,
+                    rgba(255,255,255,.38) 0,
+                    rgba(255,255,255,.08) 1px,
+                    transparent 17%);
+            opacity: .72;
+            mix-blend-mode: screen;
+            transition: opacity .25s ease;
+        }
+
+        .liquid-glass-dense::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 2;
+            background:
+                radial-gradient(260px circle at var(--glass-x) var(--glass-y),
+                    rgba(255,255,255,.20), rgba(255,255,255,.055) 30%, transparent 70%),
+                linear-gradient(180deg, rgba(255,255,255,.30), transparent 22%);
+            opacity: .7;
+            mix-blend-mode: screen;
+        }
+
+        .liquid-glass:hover::before,
+        .liquid-glass-dense:hover::before {
+            opacity: 1;
+            filter: brightness(1.12);
+        }
+
+        .liquid-glass:hover::after,
+        .liquid-glass-dense:hover::after { opacity: .95; }
+
+        [data-theme="dark"] .liquid-glass,
+        [data-theme="dark"] .liquid-glass-dense {
+            border-color: rgba(220,238,255,.17);
+        }
+
+        [data-theme="light"] .liquid-glass,
+        [data-theme="light"] .liquid-glass-dense {
+            border-color: rgba(255,255,255,.72);
+        }
+
+        .dock-input:focus,
+        .dock-select:focus-visible,
+        .dropdown-trigger:focus-visible,
+        .theme-btn:focus-visible,
+        .dock-download-btn:focus-visible {
+            outline: 2px solid rgba(120,180,255,.72);
+            outline-offset: 3px;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .liquid-glass::after,
+            .liquid-glass-dense::after { opacity: .58; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-orb { animation: none !important; }
+            .liquid-glass, .liquid-glass-dense,
+            .liquid-glass::before, .liquid-glass::after,
+            .liquid-glass-dense::before, .liquid-glass-dense::after {
+                transition: none !important;
+            }
+        }
+
     </style>
 </head>
 <body>
+
+<!-- Bộ lọc khúc xạ quang học SVG cho bề mặt kính lỏng -->
+<svg width="0" height="0" style="position:fixed;pointer-events:none;" aria-hidden="true">
+    <defs>
+        <filter id="apple-liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </defs>
+</svg>
 
 <div class="ambient-canvas">
     <div class="aurora-orb orb-1"></div>
@@ -688,26 +952,28 @@
 
 <header class="top-bar">
     <div class="header-left">
-        <div class="brand-group">
-            <img alt="Logo Sự Kiện" class="event-logo" id="eventLogo">
+        <div class="brand-group liquid-glass">
+            <div class="logo-slot" id="logoSlot">
+                <img alt="Logo Sự Kiện" class="event-logo" id="eventLogo">
+            </div>
             <div class="brand-divider" id="brandDivider"></div>
             <span class="brand-title">THƯ MỜI SỰ KIỆN</span>
         </div>
 
         <div class="custom-dropdown" id="projectDropdown">
-            <button type="button" class="dropdown-trigger" id="dropdownTrigger">
+            <button type="button" class="dropdown-trigger liquid-glass" id="dropdownTrigger">
                 <span id="selectedProjectLabel">Radisson Collection</span>
                 <span class="dropdown-arrow"></span>
             </button>
-            <div class="dropdown-menu" id="dropdownMenu"></div>
+            <div class="dropdown-menu liquid-glass-dense" id="dropdownMenu"></div>
         </div>
     </div>
 
-    <button class="theme-btn" id="themeBtn">Giao diện Tối</button>
+    <button class="theme-btn liquid-glass" id="themeBtn">Giao diện Tối</button>
 </header>
 
 <main class="stage">
-    <div class="invitation-frame" id="invitationFrame">
+    <div class="invitation-frame liquid-glass" id="invitationFrame">
         <div class="status-msg" id="statusMsg">Đang tải phôi thư mời...</div>
         
         <div class="canvas-container" id="canvasContainer" style="display: none;">
@@ -725,7 +991,7 @@
     </div>
 </main>
 
-<div class="floating-dock">
+<div class="floating-dock liquid-glass-dense">
     <input 
         type="text" 
         id="guestNameInput" 
@@ -763,11 +1029,11 @@
             tenDuAn: 'Thanh Xuan Valley',
             viTri_X: 1205,
             viTri_Y: 1090,
-            coChu: 150,
+            coChu: 162,
             doDamChu: '700',
             gianCachChu: 0,
             mauChu: '#ffffff',
-            chieuRongToiDa: 1700
+            chieuRongToiDa: 2600
         }
     ];
     /* =========================================================================
@@ -783,6 +1049,7 @@
     const uppercaseMode = document.getElementById('uppercaseMode');
     const downloadBtn = document.getElementById('downloadBtn');
     const themeBtn = document.getElementById('themeBtn');
+    const logoSlot = document.getElementById('logoSlot');
     const eventLogo = document.getElementById('eventLogo');
     const brandDivider = document.getElementById('brandDivider');
 
@@ -878,16 +1145,10 @@
             if (a < 200) continue;
 
             const hsl = rgbToHsl(r, g, b);
-
-            // Chỉ loại bỏ đen kịt (< 0.08), trắng tinh (> 0.94) và xám trung tính hoàn toàn (s < 0.12)
-            // Giữ lại được cả kem hồng phấn nhạt (như Radisson) lẫn xanh lục bảo đậm (như Thanh Xuân Valley)
             if (hsl.s < 0.12 || hsl.l > 0.94 || hsl.l < 0.08) continue;
 
-            // Gom theo từng cung màu 15 độ trên toàn vòng tròn 360 độ (không khóa cứng nhóm màu)
             const hBucket = Math.floor(hsl.h / 15) * 15;
             const key = `${hBucket}`;
-
-            // Điểm số kết hợp độ phủ diện tích (count) và độ rực màu (saturation)
             const score = 1 + Math.pow(hsl.s, 1.5) * 4.5;
 
             if (!buckets.has(key)) {
@@ -913,7 +1174,6 @@
             })
             .sort((a, b) => b.score - a.score);
 
-        // Chọn tối đa 3 màu tách biệt nhau tối thiểu 26 độ sắc độ
         const picked = [];
         for (const cand of candidates) {
             if (picked.every(chosen => hueDistance(chosen.hue, cand.hue) >= 26)) {
@@ -922,8 +1182,6 @@
             }
         }
 
-        // Nếu thư mời thiết kế theo phong cách đơn sắc tinh tế (ví dụ toàn bộ kem hồng ấm)
-        // thì tự sinh thêm 2 sắc thái liền kề ấm áp thay vì lấy màu xanh dương lạ
         if (picked.length === 0) {
             picked.push({ r: 215, g: 185, b: 165, hue: 24, sat: 0.38, light: 0.75 });
         }
@@ -944,7 +1202,6 @@
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const root = document.documentElement;
 
-        // Cân chỉnh độ tươi & độ sáng hài hòa với từng dải màu của thư mời
         const tunedColors = colors.map(c => {
             const hsl = rgbToHsl(c.r, c.g, c.b);
             const sat = Math.min(0.84, Math.max(0.45, hsl.s * 1.18));
@@ -955,7 +1212,6 @@
         const alphaMain = isDark ? 0.52 : 0.46;
         const alphaSub  = isDark ? 0.44 : 0.38;
 
-        // Màu 1 (chiếm ưu thế nhất) ở cánh trái, Màu 2 ở góc trên phải, Màu 3 ở góc dưới phải
         root.style.setProperty('--orb-1', `rgba(${tunedColors[0].r}, ${tunedColors[0].g}, ${tunedColors[0].b}, ${alphaMain})`);
         root.style.setProperty('--orb-2', `rgba(${tunedColors[1].r}, ${tunedColors[1].g}, ${tunedColors[1].b}, ${alphaMain})`);
         root.style.setProperty('--orb-3', `rgba(${tunedColors[2].r}, ${tunedColors[2].g}, ${tunedColors[2].b}, ${alphaSub})`);
@@ -972,27 +1228,61 @@
     }
 
     /* =========================================================================
-       QUẢN LÝ LOGO THEO TỪNG DỰ ÁN: [Tên dự án]sang.png & [Tên dự án]toi.png
+       QUẢN LÝ LOGO KÈM HIỆU ỨNG CHUYỂN ĐỔI MƯỢT MÀ ([Tên dự án]sang/toi.png)
        ========================================================================= */
-    eventLogo.addEventListener('load', () => {
-        if (eventLogo.getAttribute('src')) {
-            eventLogo.style.display = 'block';
-            brandDivider.style.display = 'block';
-        }
-    });
-    eventLogo.addEventListener('error', () => {
-        eventLogo.style.display = 'none';
-        brandDivider.style.display = 'none';
-    });
+    let logoTransitionToken = 0;
 
-    function updateHeaderLogo() {
+    function updateHeaderLogo(animate = true) {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const suffix = isDark ? 'toi.png' : 'sang.png';
-        const logoFileName = `${currentProject.tenDuAn}${suffix}`;
+        const nextSrc = `./${encodeURIComponent(`${currentProject.tenDuAn}${suffix}`)}`;
+        const token = ++logoTransitionToken;
 
-        eventLogo.style.display = 'none';
-        brandDivider.style.display = 'none';
-        eventLogo.src = `./${encodeURIComponent(logoFileName)}`;
+        const preload = new Image();
+        preload.onload = () => {
+            if (token !== logoTransitionToken) return;
+
+            const wasVisible = logoSlot.classList.contains('has-logo');
+            if (animate && wasVisible) {
+                eventLogo.classList.add('logo-exit');
+                setTimeout(() => {
+                    if (token !== logoTransitionToken) return;
+                    eventLogo.src = nextSrc;
+                    eventLogo.classList.remove('logo-exit');
+                    eventLogo.classList.add('logo-prepare');
+                    void eventLogo.offsetWidth;
+                    eventLogo.classList.remove('logo-prepare');
+                }, 220);
+            } else {
+                eventLogo.src = nextSrc;
+                logoSlot.classList.add('has-logo');
+                brandDivider.classList.add('visible');
+                eventLogo.classList.remove('logo-exit');
+                eventLogo.classList.add('logo-prepare');
+                void eventLogo.offsetWidth;
+                eventLogo.classList.remove('logo-prepare');
+            }
+        };
+
+        preload.onerror = () => {
+            if (token !== logoTransitionToken) return;
+            if (logoSlot.classList.contains('has-logo')) {
+                eventLogo.classList.add('logo-exit');
+                setTimeout(() => {
+                    if (token !== logoTransitionToken) return;
+                    logoSlot.classList.remove('has-logo');
+                    brandDivider.classList.remove('visible');
+                    eventLogo.removeAttribute('src');
+                    eventLogo.classList.remove('logo-exit');
+                }, 220);
+            } else {
+                logoSlot.classList.remove('has-logo');
+                brandDivider.classList.remove('visible');
+                eventLogo.removeAttribute('src');
+            }
+        };
+
+        preload.src = nextSrc;
     }
 
     /* =========================================================================
@@ -1230,7 +1520,7 @@
         
         html.setAttribute('data-theme', nextTheme);
         themeBtn.textContent = isDark ? 'Giao diện Tối' : 'Giao diện Sáng';
-        updateHeaderLogo();
+        updateHeaderLogo(true);
         applyDynamicThemeColors(currentPalette);
     });
 
@@ -1261,7 +1551,6 @@
         return foundIndex >= 0 ? foundIndex : 0;
     }
 
-    // Chuyển đổi dự án kèm hiệu ứng lật thẻ 3D mượt mà
     async function switchProject(projectIndex, syncUrl = true, animateFlip = false) {
         currentProjectIndex = projectIndex;
         currentProject = DANH_SACH_DU_AN[projectIndex] || DANH_SACH_DU_AN[0];
@@ -1273,7 +1562,7 @@
 
         document.title = `THƯ MỜI SỰ KIỆN — ${currentProject.tenDuAn}`;
         renderProjectDropdown();
-        updateHeaderLogo();
+        updateHeaderLogo(animateFlip);
 
         if (animateFlip && isImageLoaded) {
             invitationFrame.classList.remove('card-flip-in', 'card-flip-out');
@@ -1305,6 +1594,27 @@
         await switchProject(initialIndex, true, false);
         setTimeout(() => guestNameInput.focus(), 150);
     })();
+
+
+    /* Ánh phản chiếu di chuyển theo con trỏ — chỉ bật cho chuột/bút, không ảnh hưởng touch. */
+    (() => {
+        const glassElements = document.querySelectorAll('.liquid-glass, .liquid-glass-dense');
+        glassElements.forEach((element) => {
+            element.addEventListener('pointermove', (event) => {
+                if (event.pointerType === 'touch') return;
+                const rect = element.getBoundingClientRect();
+                const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+                element.style.setProperty('--glass-x', `${x}%`);
+                element.style.setProperty('--glass-y', `${y}%`);
+            }, { passive: true });
+            element.addEventListener('pointerleave', () => {
+                element.style.setProperty('--glass-x', '50%');
+                element.style.setProperty('--glass-y', '0%');
+            }, { passive: true });
+        });
+    })();
+
 </script>
 
 </body>
