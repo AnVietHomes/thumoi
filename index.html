@@ -839,6 +839,14 @@
                 inset -1px 0 0 rgba(180,215,255,.16);
         }
 
+        /* Preserve the dock's horizontal centering after the Liquid Glass
+           enhancement applies its own translateZ(0) compositing transform. */
+        .floating-dock.liquid-glass-dense {
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%) translateZ(0);
+        }
+
         .liquid-glass::before,
         .liquid-glass-dense::before {
             padding: 1.35px;
